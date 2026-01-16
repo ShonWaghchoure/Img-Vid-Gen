@@ -8,6 +8,11 @@ const upload = multer({ dest: "uploads/" });
 
 router.post("/", upload.single("image"), async (req, res) => {
   try {
+    const { prompt, duration } = req.body;
+
+    console.log("Prompt:", prompt);
+    console.log("Duration:", duration);
+
     const imageBuffer = fs.readFileSync(req.file.path);
 
     const response = await fetch(
@@ -27,6 +32,7 @@ router.post("/", upload.single("image"), async (req, res) => {
     res.setHeader("Content-Type", "video/mp4");
     res.send(Buffer.from(videoBuffer));
   } catch (err) {
+    console.error(err);
     res.status(500).json({ error: err.message });
   }
 });
